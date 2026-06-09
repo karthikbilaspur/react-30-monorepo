@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+
+.app {
+  max-width: 400px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+}
+
+.search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #646cff;
+}
+
+button {
+  padding: 10px 20px;
+  background: #646cff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #ff4444;
+  margin-bottom: 1rem;
+}
+
+.card {
+  background: #f8f8f8;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.card h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.temp {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+}
+
+.condition {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.details {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+
+.details div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.details span {
+  font-size: 0.875rem;
+  color: #666;
+}
+
+.details strong {
+  font-size: 1.125rem;
+}
+
+@media (prefers-color-scheme: dark) {
+ .card { background: #1a1a1a; }
+  input { background: #0f0f0f; border-color: #333; color: white; }
+ .condition,.details span { color: #aaa; }
+ .details { border-color: #333; }
+}

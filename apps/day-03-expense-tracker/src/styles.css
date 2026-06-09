@@ -1,0 +1,44 @@
+.app {
+  max-width: 500px;
+  margin: 4rem auto;
+  font-family: system-ui;
+}
+h2 {
+  color: #333;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.input-row input {
+  flex: 1;
+  padding: 8px;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+button {
+  flex: 1;
+  padding: 10px;
+  cursor: pointer;
+}
+ul {
+  padding: 0;
+}
+li {
+  list-style: none;
+  padding: 8px;
+  margin: 4px 0;
+  border-radius: 4px;
+}
+li.income {
+  background: #d4edda;
+  color: #155724;
+}
+li.expense {
+  background: #f8d7da;
+  color: #721c24;
+}

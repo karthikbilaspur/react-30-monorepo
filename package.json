@@ -2,10 +2,16 @@
   "name": "react-30-monorepo",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "turbo dev",
+    "build": "turbo build", 
+    "lint": "turbo lint",
+    "clean": "turbo clean",
+    "format": "prettier . --write"
   },
+  "prettier": "@repo/prettier-config",
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -15,6 +21,5 @@
       "version": "^11.3.0",
       "onFail": "download"
     }
-  },
-  "type": "module"
+  }
 }

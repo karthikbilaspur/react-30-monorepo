@@ -1,0 +1,131 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  padding: 1rem;
+  border-bottom: 1px solid #ddd;
+  font-size: 1.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 240px 1fr 1fr;
+  flex: 1;
+  overflow: hidden;
+}
+
+.note-list {
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+  background: #fafafa;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #646cff;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.note-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  position: relative;
+}
+
+.note-item:hover { background: #f0f0f0; }
+.note-item.active { background: #e8e8ff; }
+
+.note-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.note-preview {
+  font-size: 0.75rem;
+  color: #666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.note-item:hover.delete-btn { opacity: 1; }
+
+.editor {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #ddd;
+}
+
+.title-input {
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.editor textarea {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  resize: none;
+  font-family: 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.preview {
+  padding: 16px;
+  overflow-y: auto;
+  background: white;
+}
+
+.preview-content h1 { font-size: 1.75rem; margin-bottom: 1rem; }
+.preview-content h2 { font-size: 1.5rem; margin: 1rem 0 0.5rem; }
+.preview-content h3 { font-size: 1.25rem; margin: 1rem 0 0.5rem; }
+.preview-content ul { margin-left: 1.5rem; }
+.preview-content.placeholder { color: #999; }
+
+.empty-state {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+textarea:focus, input:focus { outline: none; }
+
+@media (prefers-color-scheme: dark) {
+.app { background: #0f0f0f; color: white; }
+  h1,.note-list,.editor { border-color: #333; }
+.note-list { background: #1a1a1a; }
+.note-item { border-color: #2a2a2a; }
+.note-item:hover { background: #222; }
+.note-item.active { background: #2a2a4a; }
+  input, textarea { background: #0f0f0f; color: white; }
+.preview { background: #0f0f0f; }
+}

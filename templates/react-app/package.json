@@ -1,0 +1,8 @@
+{
+  "name": "create-react-app",
+  "version": "0.0.0",
+  "private": true,
+  "bin": {
+    "create-react-app": "./create.js"
+  }
+}
