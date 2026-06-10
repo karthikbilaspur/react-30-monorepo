@@ -1,49 +1,25 @@
 import { useState } from 'react'
-
-type Todo = {
-  id: number
-  text: string
-  done: boolean
-}
+import { QrInput } from './components/QrInput'
+import { QrDisplay } from './components/QrDisplay'
+import './styles.css'
 
 export default function App() {
-  const [todos, setTodos] = useState<Todo[]>([])
-  const [input, setInput] = useState('')
-
-  const addTodo = () => {
-    if (!input.trim()) return
-    setTodos([...todos, { id: Date.now(), text: input, done: false }])
-    setInput('')
-  }
-
-  const toggleTodo = (id: number) => {
-    setTodos(todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
-  }
+  const [text, setText] = useState('https://meta.ai')
+  const [size, setSize] = useState(200)
 
   return (
     <div className="app">
-      <h1>Day 01 - Todo List</h1>
-      <div className="input-row">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && addTodo()}
-          placeholder="Add a task..."
-        />
-        <button onClick={addTodo}>Add</button>
-      </div>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id} className={todo.done ? 'done' : ''}>
-            <input
-              type="checkbox"
-              checked={todo.done}
-              onChange={() => toggleTodo(todo.id)}
-            />
-            {todo.text}
-          </li>
-        ))}
-      </ul>
+      <h1>Day 06 - QR Code Generator</h1>
+      <p className="subtitle">Type anything and get a QR code instantly</p>
+      
+      <QrInput 
+        text={text} 
+        size={size}
+        onTextChange={setText}
+        onSizeChange={setSize}
+      />
+      
+      <QrDisplay text={text} size={size} />
     </div>
   )
 }

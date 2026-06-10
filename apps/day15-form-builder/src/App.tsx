@@ -1,49 +1,74 @@
-import { useState } from 'react'
-
-type Todo = {
-  id: number
-  text: string
-  done: boolean
-}
+import { useFormBuilder } from './hooks/useFormBuilder'
+import FieldPalette from './components/FieldPalette'
+import FormCanvas from './components/FormCanvas'
+import FieldEditor from './components/FieldEditor'
+import FormPreview from './components/FormPreview'
+import { FaEye, FaEdit, FaDownload } from 'react-icons/fa'
 
 export default function App() {
-  const [todos, setTodos] = useState<Todo[]>([])
-  const [input, setInput] = useState('')
+  const {
+    schema,
+    selectedField,
+    mode,
+    setMode,
+    addField,
+    updateField,
+    deleteField,
+    updateSchema,
+    setSelectedFieldId
+  } = useFormBuilder()
 
-  const addTodo = () => {
-    if (!input.trim()) return
-    setTodos([...todos, { id: Date.now(), text: input, done: false }])
-    setInput('')
-  }
-
-  const toggleTodo = (id: number) => {
-    setTodos(todos.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
+  const exportJSON = () => {
+    const dataStr = JSON.stringify(schema, null, 2)
+    const blob = new Blob([dataStr], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${schema.title.replace(/\s+/g, '-').toLowerCase()}.json`
+    a.click()
   }
 
   return (
     <div className="app">
-      <h1>Day 01 - Todo List</h1>
-      <div className="input-row">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && addTodo()}
-          placeholder="Add a task..."
-        />
-        <button onClick={addTodo}>Add</button>
-      </div>
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id} className={todo.done ? 'done' : ''}>
-            <input
-              type="checkbox"
-              checked={todo.done}
-              onChange={() => toggleTodo(todo.id)}
-            />
-            {todo.text}
-          </li>
-        ))}
-      </ul>
+      <header className="app-header">
+        <div>
+          <input
+            className="title-input"
+            value={schema.title}
+            onChange={e => updateSchema({ title: e.target.value })}
+          />
+          <input
+            className="desc-input"
+            value={schema.description}
+            onChange={e => updateSchema({ description: e.target.value })}
+            placeholder="Form description"
+          />
+        </div>
+        <div className="header-actions">
+          <button onClick={() => setMode(mode === 'build'? 'preview' : 'build')}>
+            {mode === 'build'? <><FaEye /> Preview</> : <><FaEdit /> Edit</>}
+          </button>
+          <button onClick={exportJSON}><FaDownload /> Export JSON</button>
+        </div>
+      </header>
+
+      {mode === 'build'? (
+        <div className="builder-layout">
+          <FieldPalette onAddField={addField} />
+          <FormCanvas
+            fields={schema.fields}
+            selectedFieldId={selectedField?.id || null}
+            onSelectField={setSelectedFieldId}
+            onDeleteField={deleteField}
+          />
+          <FieldEditor
+            field={selectedField}
+            onUpdate={updates => selectedField && updateField(selectedField.id, updates)}
+          />
+        </div>
+      ) : (
+        <FormPreview schema={schema} />
+      )}
     </div>
   )
 }

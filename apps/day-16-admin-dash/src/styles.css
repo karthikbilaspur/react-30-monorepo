@@ -1,25 +1,29 @@
-.app {
-  max-width: 400px;
-  margin: 4rem auto;
-  font-family: system-ui;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  color-scheme: light;
 }
-.input-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 1rem;
+
+body {
+  margin: 0;
+  background-color: #f9fafb; /* gray-50 */
 }
-input {
-  flex: 1;
-  padding: 8px;
+
+/* Custom Scrollbar for Dashboard */
+::-webkit-scrollbar {
+  width: 8px;
 }
-button {
-  padding: 8px 16px;
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
 }
-li {
-  list-style: none;
-  padding: 4px 0;
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
 }
-li.done {
-  text-decoration: line-through;
-  opacity: 0.6;
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
 }

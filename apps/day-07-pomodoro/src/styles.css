@@ -1,25 +1,121 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
 .app {
-  max-width: 400px;
-  margin: 4rem auto;
-  font-family: system-ui;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  font-family: system-ui, sans-serif;
+  transition: background 0.3s;
 }
-.input-row {
+
+.app.work { background: #fef2f2; }
+.app.break { background: #f0fdf4; }
+.app.longBreak { background: #eff6ff; }
+
+h1 {
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+}
+
+.tabs {
   display: flex;
   gap: 8px;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 }
-input {
-  flex: 1;
-  padding: 8px;
-}
-button {
+
+.tabs button {
   padding: 8px 16px;
+  border: none;
+  background: rgba(0,0,0,0.05);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
 }
-li {
-  list-style: none;
-  padding: 4px 0;
+
+.tabs button.active {
+  background: rgba(0,0,0,0.15);
 }
-li.done {
-  text-decoration: line-through;
-  opacity: 0.6;
+
+.timer {
+  font-size: 5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 2rem;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 1.5rem;
+}
+
+.main-btn {
+  padding: 14px 32px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #ef4444;
+  color: white;
+  text-transform: uppercase;
+}
+
+.reset-btn {
+  padding: 14px 20px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.sessions {
+  margin-bottom: 2rem;
+  color: #666;
+}
+
+.settings {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  width: 100%;
+  max-width: 320px;
+}
+
+.settings h3 {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.setting-row label {
+  font-size: 0.875rem;
+}
+
+.setting-row input {
+  width: 60px;
+  padding: 6px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .app.work { background: #2d1b1b; }
+  .app.break { background: #1b2d1f; }
+  .app.longBreak { background: #1b1f2d; }
+  .settings, .reset-btn { background: #1a1a1a; border-color: #333; }
+  .tabs button { background: rgba(255,255,255,0.05); }
+  .tabs button.active { background: rgba(255,255,255,0.15); }
+  input { background: #0f0f0f; border-color: #333; color: white; }
 }
