@@ -1,6 +1,3 @@
-Yes — I’d make it feel less like a “learning repo” and more like a **living engineering portfolio**.
-
-I’d also avoid overstating unfinished days. The README below makes the **30 Days → 30 Projects** concept visually strong while clearly showing progress.
 
 # ⚛️ React 30
 
